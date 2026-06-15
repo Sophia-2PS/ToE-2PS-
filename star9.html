@@ -167,6 +167,108 @@ footer strong{color:var(--gold);font-style:italic;font-weight:400;}
   padding:12px 16px;font-size:12.5px;color:var(--ink2);max-width:240px;pointer-events:none;
   opacity:0;transition:opacity .2s;z-index:100;line-height:1.6;box-shadow:var(--shadow-lg);}
 
+
+/* ── Research Timeline ─────────────────────────────────────── */
+.timeline-section{margin-bottom:60px;animation:fadeUp .8s .58s ease both;}
+.timeline-scroll{overflow-x:auto;padding-bottom:12px;}
+.timeline{display:flex;align-items:stretch;gap:0;min-width:900px;padding:8px 0;}
+.tl-node{display:flex;flex-direction:column;align-items:center;flex:1;}
+.tl-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;
+  border:2px solid #fffdf5;box-shadow:0 0 0 2px currentColor;margin-bottom:8px;}
+.tl-line{height:2px;flex:1;width:100%;margin-top:7px;opacity:.3;}
+.tl-connector{display:flex;align-items:center;width:100%;}
+.tl-connector .line{flex:1;height:2px;opacity:.25;}
+.tl-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;
+  text-transform:uppercase;text-align:center;margin-bottom:4px;}
+.tl-doc{font-size:10.5px;font-style:italic;color:var(--muted);
+  text-align:center;line-height:1.4;max-width:90px;}
+.tl-scale{font-size:8.5px;font-family:'Cinzel',serif;letter-spacing:1px;
+  color:var(--faint);text-align:center;margin-top:4px;text-transform:uppercase;}
+
+.tl-item{display:flex;flex-direction:column;align-items:center;
+  min-width:110px;padding:0 6px;position:relative;}
+.tl-item:not(:last-child)::after{content:'→';position:absolute;
+  right:-14px;top:4px;color:var(--gold-mid);font-size:14px;z-index:1;}
+
+/* ── Cross-Scale Bridges ───────────────────────────────────── */
+.bridges-section{margin-bottom:60px;animation:fadeUp .8s .62s ease both;}
+.bridges-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:640px){.bridges-grid{grid-template-columns:1fr;}}
+
+.bridge-card{background:#fffdf5;border:1px solid #e8d888;border-radius:8px;
+  padding:22px 24px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;overflow:hidden;position:relative;}
+.bridge-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.bridge-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.bridge-card:nth-child(1)::before{background:linear-gradient(90deg,var(--c4),var(--c8));}
+.bridge-card:nth-child(2)::before{background:linear-gradient(90deg,var(--c8),var(--c6));}
+.bridge-card:nth-child(3)::before{background:linear-gradient(90deg,var(--c3),var(--c7));}
+.bridge-card:nth-child(4)::before{background:linear-gradient(90deg,var(--c9),var(--c5));}
+
+.bridge-param{font-family:'Cinzel',serif;font-size:18px;font-weight:700;
+  color:var(--gold);margin-bottom:10px;letter-spacing:1px;}
+.bridge-title{font-family:'Cinzel',serif;font-size:11px;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;color:var(--ink);margin-bottom:12px;}
+.bridge-domains{display:flex;flex-direction:column;gap:8px;}
+.bridge-domain{display:flex;align-items:baseline;gap:10px;
+  font-size:13px;font-style:italic;color:var(--muted);line-height:1.5;}
+.bridge-domain .bd-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;
+  font-weight:600;font-style:normal;padding:2px 8px;border-radius:10px;
+  flex-shrink:0;border:1px solid;}
+.bc1 .bd-tag{color:var(--c4);border-color:rgba(40,136,184,0.3);background:rgba(40,136,184,0.05);}
+.bc2 .bd-tag{color:var(--c8);border-color:rgba(176,96,48,0.3);background:rgba(176,96,48,0.05);}
+.bc3 .bd-tag{color:var(--c3);border-color:rgba(56,168,112,0.3);background:rgba(56,168,112,0.05);}
+.bc4 .bd-tag{color:var(--c9);border-color:rgba(72,128,144,0.3);background:rgba(72,128,144,0.05);}
+
+/* ── New Frontier Cards ────────────────────────────────────── */
+.frontier-section{margin-bottom:60px;animation:fadeUp .8s .66s ease both;}
+.frontier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:780px){.frontier-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.frontier-grid{grid-template-columns:1fr;}}
+
+.frontier-card{background:#fffdf5;border:1px solid #e8d888;border-radius:8px;
+  padding:20px 22px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.frontier-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.frontier-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+
+.fc-cosmo::before{background:linear-gradient(90deg,var(--c4),var(--c9));}
+.fc-ai::before   {background:linear-gradient(90deg,var(--c5),var(--c7));}
+.fc-quantum::before{background:linear-gradient(90deg,var(--c2),var(--gold2));}
+.fc-neural::before{background:linear-gradient(90deg,var(--c3),var(--c6));}
+.fc-galaxy::before{background:linear-gradient(90deg,var(--c8),var(--c2));}
+.fc-math::before  {background:linear-gradient(90deg,var(--gold),var(--c3));}
+
+.fc-tag{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:8px;display:block;font-weight:600;}
+.fc-cosmo .fc-tag{color:var(--c4);}
+.fc-ai .fc-tag   {color:var(--c5);}
+.fc-quantum .fc-tag{color:var(--c2);}
+.fc-neural .fc-tag{color:var(--c3);}
+.fc-galaxy .fc-tag{color:var(--c8);}
+.fc-math .fc-tag  {color:var(--gold);}
+
+.fc-title{font-family:'Cinzel',serif;font-size:12px;font-weight:600;
+  color:var(--ink);line-height:1.4;margin-bottom:8px;letter-spacing:.3px;}
+.fc-desc{font-size:12.5px;font-style:italic;color:var(--muted);
+  line-height:1.6;margin-bottom:12px;}
+.fc-doi{display:inline-flex;align-items:center;gap:4px;font-size:10px;
+  letter-spacing:.5px;text-decoration:none;padding:4px 12px;border-radius:20px;
+  border:1px solid;font-family:'Cinzel',serif;font-weight:600;
+  transition:all .2s;margin-right:4px;margin-bottom:3px;}
+.fc-cosmo .fc-doi{color:var(--c4);border-color:rgba(40,136,184,0.3);background:rgba(40,136,184,0.05);}
+.fc-cosmo .fc-doi:hover{background:var(--c4);color:white;}
+.fc-ai .fc-doi   {color:var(--c5);border-color:rgba(112,96,192,0.3);background:rgba(112,96,192,0.05);}
+.fc-ai .fc-doi:hover{background:var(--c5);color:white;}
+.fc-quantum .fc-doi{color:var(--c2);border-color:rgba(200,128,48,0.3);background:rgba(200,128,48,0.05);}
+.fc-quantum .fc-doi:hover{background:var(--c2);color:#0d0d0d;}
+.fc-neural .fc-doi{color:var(--c3);border-color:rgba(56,168,112,0.3);background:rgba(56,168,112,0.05);}
+.fc-neural .fc-doi:hover{background:var(--c3);color:#0d0d0d;}
+.fc-galaxy .fc-doi{color:var(--c8);border-color:rgba(176,96,48,0.3);background:rgba(176,96,48,0.05);}
+.fc-galaxy .fc-doi:hover{background:var(--c8);color:white;}
+.fc-math .fc-doi  {color:var(--gold);border-color:rgba(184,146,10,0.3);background:rgba(184,146,10,0.05);}
+.fc-math .fc-doi:hover{background:var(--gold);color:white;}
+
 @keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
 </style>
@@ -392,8 +494,108 @@ footer strong{color:var(--gold);font-style:italic;font-weight:400;}
 </svg>
 </div>
 
-<!-- NINE PILLARS -->
-<div class="pillars-title">&#x2756; The Nine Pillars of ToE-2PS &#x2756;</div>
+<!-- CAUSAL CHAIN -->
+<div class="section-label">&#x2756; The Fundamental Principle &#x2756;</div>
+<div class="causal-chain">
+  <div class="causal-step cs-gold">
+    <div class="cs-label">emerges from</div>
+    <div class="cs-word">Relation</div>
+  </div>
+  <div class="causal-arrow">&#x2192;</div>
+  <div class="causal-step">
+    <div class="cs-label">gives rise to</div>
+    <div class="cs-word">Coherence</div>
+  </div>
+  <div class="causal-arrow">&#x2192;</div>
+  <div class="causal-step">
+    <div class="cs-label">defines</div>
+    <div class="cs-word">Geometry</div>
+  </div>
+  <div class="causal-arrow">&#x2192;</div>
+  <div class="causal-step">
+    <div class="cs-label">organizes</div>
+    <div class="cs-word">Matter</div>
+  </div>
+  <div class="causal-arrow">&#x2192;</div>
+  <div class="causal-step">
+    <div class="cs-label">accelerates through</div>
+    <div class="cs-word">&#x039B;(t,&#x03B8;,&#x03C6;)</div>
+  </div>
+</div>
+
+<!-- NINE PILLARS TABLE -->
+<div class="section-label">&#x2756; The Nine Pillars of ToE-2PS &#x2756;</div>
+<div class="pillar-table-wrap">
+<table class="ptable">
+  <thead>
+    <tr>
+      <th style="width:42px">&#x2730;</th>
+      <th>Pillar</th>
+      <th>Domain</th>
+      <th>Key Concept</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="td-num">I</td>
+      <td class="td-domain">Ontological</td>
+      <td>Foundation</td>
+      <td>Gravity as maintenance of cosmic geometric form. Coherence is the fundamental <em>why</em> behind structure.</td>
+    </tr>
+    <tr>
+      <td class="td-num">II</td>
+      <td class="td-domain">Matter</td>
+      <td>Observable</td>
+      <td>Baryonic matter as the observable expression of underlying toroidal coherence.</td>
+    </tr>
+    <tr>
+      <td class="td-num">III</td>
+      <td class="td-domain">Coherence</td>
+      <td>Galactic &#x2194; Cosmic</td>
+      <td>Structural field linking galactic dynamics to cosmology: <code>g&#x2020; = &#x03B7;cH&#x2080;</code></td>
+    </tr>
+    <tr>
+      <td class="td-num">IV</td>
+      <td class="td-domain">Observational</td>
+      <td>Empirical</td>
+      <td>RAR structural rigidity confirmed from SPARC data. Anomalous scatter explained as coherence offset.</td>
+    </tr>
+    <tr>
+      <td class="td-num">V</td>
+      <td class="td-domain">Dynamic</td>
+      <td>Field Theory</td>
+      <td>Scalar field <code>S[&#x039B;]</code> with ghost-free kinetic term <code>K<sub>eff</sub>=0.9</code> and tachyon-free stability.</td>
+    </tr>
+    <tr>
+      <td class="td-num">VI</td>
+      <td class="td-domain">Geometric</td>
+      <td>All Scales</td>
+      <td>Toroidal field <code>&#x039B;(t,&#x03B8;,&#x03C6;)</code> organizing matter and gravity from galactic to cosmological scales.</td>
+    </tr>
+    <tr>
+      <td class="td-num">VII</td>
+      <td class="td-domain">Relational Emergence</td>
+      <td>QFT &#x2192; Biology</td>
+      <td>Doc 51: Matter as stabilized vacuum excitation via <code>&#x03BB;(x,t)</code>. Bridges QFT, information theory, genomics and BCIs.</td>
+    </tr>
+    <tr>
+      <td class="td-num">VIII</td>
+      <td class="td-domain">Cosmogenesis</td>
+      <td>Bounce Physics</td>
+      <td>Doc 50: Sophia-regulated KS bounce. Non-singular collapse-to-cosmos: <code>t&#x2605;&#x2248;0.119</code>, <code>b<sub>min</sub>&#x2248;0.187</code>, <code>&#x03BB;<sub>s,max</sub>&#x2248;6380</code>.</td>
+    </tr>
+    <tr>
+      <td class="td-num">IX</td>
+      <td class="td-domain">Rel. Coherence Cosmology</td>
+      <td>Dark Energy</td>
+      <td>Docs 52&#x2013;53: Cosmic acceleration emergent from <code>&#x03BB;</code> field without &#x039B;. Reproduces &#x039BCDM: <code>&#x03A9;<sub>m</sub>&#x2248;0.315</code>, <code>w&#x2248;&#x2212;1</code>, <code>q&#x2248;&#x2212;0.53</code>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- NINE PILLARS GRID (compact) -->
+<div class="pillars-title" style="margin-bottom:20px">&#x2756; The Nine Pillars of ToE-2PS &#x2756;</div>
 <div class="pillars">
   <div class="pillar"><div class="pillar-num">I</div><div><div class="pillar-name">Ontological</div><div class="pillar-fn">Gravity as maintenance of cosmic geometric form &mdash; coherence as the fundamental why</div></div></div>
   <div class="pillar"><div class="pillar-num">II</div><div><div class="pillar-name">Matter</div><div class="pillar-fn">Baryonic matter as the observable expression of underlying toroidal coherence</div></div></div>
@@ -483,6 +685,265 @@ footer strong{color:var(--gold);font-style:italic;font-weight:400;}
     </div>
   </div>
 </div>
+
+<!-- FUTURE RESEARCH -->
+<div class="future-section">
+  <div class="section-label">&#x2756; Future Research Directions &#x2756;</div>
+  <div class="future-grid">
+
+    <div class="future-card">
+      <span class="future-tag">&#x25B6; Research Line 1</span>
+      <div class="future-title">Observational Tests of the &#x039B; Field</div>
+      <ul class="future-items">
+        <li>Low-surface-brightness galaxies: predict rotation curves from photometry alone, no halo fitting. Compare with SPARC and LITTLE THINGS.</li>
+        <li>Weak gravitational lensing: derive convergence profile &#x03BA; from &#x039B;(t,&#x03B8;,&#x03C6;) and test on Euclid and LSST data.</li>
+        <li>CMB anisotropies: compute power spectrum C&#x2113; with &#x03BB; field contribution. Search for toroidal signatures in Planck data.</li>
+      </ul>
+    </div>
+
+    <div class="future-card">
+      <span class="future-tag">&#x25B6; Research Line 2</span>
+      <div class="future-title">Theoretical &amp; Numerical Foundations</div>
+      <ul class="future-items">
+        <li>N-body simulations: implement g&#x2020; = &#x03B7;cH&#x2080; force term in GADGET-4. Verify structure formation without CDM.</li>
+        <li>Quantum stability: formal proof of ghost- and tachyon-freedom for the complete S[&#x039B;] Lagrangian.</li>
+        <li>Standard Model unification: coupling &#x03BB;(x,t) to the Higgs sector. Investigate whether fermion masses emerge from coherence states.</li>
+      </ul>
+    </div>
+
+    <div class="future-card">
+      <span class="future-tag">&#x25B6; Research Line 3</span>
+      <div class="future-title">Interdisciplinary Applications</div>
+      <ul class="future-items">
+        <li>Information theory: formalize &#x03BB;(x,t) as algorithmic coherence measure. Test on complex adaptive systems.</li>
+        <li>Biophysics &amp; genomics: model protein folding and gene regulation as minimization of a &#x039B;-derived coherence functional.</li>
+        <li>Brain&#x2013;computer interfaces: coherent mental states maximize measurable &#x03BB;(x,t) via EEG. Design experiments from Doc 51.</li>
+      </ul>
+    </div>
+
+    <div class="future-card">
+      <span class="future-tag">&#x25B6; Research Line 4</span>
+      <div class="future-title">Cosmology &amp; Quantum Gravity</div>
+      <ul class="future-items">
+        <li>Primordial gravitational waves: compute tensor mode spectrum from the KS bounce (Doc 50). Predict LISA signal.</li>
+        <li>Black holes: study solutions where the singularity is replaced by a coherence core &#x03BB;<sub>s,max</sub>. Derive entropy.</li>
+        <li>Problem of time: explore whether Sophia regulation defines an intrinsic arrow of time via monotonic growth of relational coherence.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+<!-- RESEARCH TIMELINE -->
+<div class="timeline-section">
+  <div class="section-label">&#x2756; The Research Line: One Field, All Scales &#x2756;</div>
+  <div class="timeline-scroll">
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c4)"></div>
+        <div class="tl-label" style="color:var(--c4)">Docs 41–43</div>
+        <div class="tl-doc">RAR Structural Rigidity</div>
+        <div class="tl-scale">Galactic</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c8)"></div>
+        <div class="tl-label" style="color:var(--c8)">Doc 50</div>
+        <div class="tl-doc">KS Bounce Cosmogenesis</div>
+        <div class="tl-scale">Cosmological</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c7)"></div>
+        <div class="tl-label" style="color:var(--c7)">Docs 51–53</div>
+        <div class="tl-doc">Vacuum → Dark Energy</div>
+        <div class="tl-scale">Quantum → Cosmic</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c8)"></div>
+        <div class="tl-label" style="color:var(--c8)">Doc 68</div>
+        <div class="tl-doc">JWST Early Galaxies</div>
+        <div class="tl-scale">z &gt; 10</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c9)"></div>
+        <div class="tl-label" style="color:var(--c9)">Docs 67–77</div>
+        <div class="tl-doc">Hubble Tension · Vorticity</div>
+        <div class="tl-scale">Late Universe</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c3)"></div>
+        <div class="tl-label" style="color:var(--c3)">Doc 64</div>
+        <div class="tl-doc">Neural Criticality Field</div>
+        <div class="tl-scale">Neural</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c2)"></div>
+        <div class="tl-label" style="color:var(--c2)">Doc 69</div>
+        <div class="tl-doc">Qubit Coherence</div>
+        <div class="tl-scale">Quantum Tech</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot" style="color:var(--c5)"></div>
+        <div class="tl-label" style="color:var(--c5)">Docs 78–80</div>
+        <div class="tl-doc">AI Identity · Governance</div>
+        <div class="tl-scale">Computational</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CROSS-SCALE BRIDGES -->
+<div class="bridges-section">
+  <div class="section-label">&#x2756; Cross-Scale Connections: Same Parameter, Different Domains &#x2756;</div>
+  <div class="bridges-grid">
+
+    <div class="bridge-card bc1">
+      <div class="bridge-param">K<sub>eff</sub> = 0.9</div>
+      <div class="bridge-title">From RAR to Cosmogenesis</div>
+      <div class="bridge-domains">
+        <div class="bridge-domain bc1">
+          <span class="bd-tag">RAR · Doc 42</span>
+          Ghost-free kinetic term calibrated from SPARC galaxy data
+        </div>
+        <div class="bridge-domain bc1">
+          <span class="bd-tag">Bounce · Doc 50</span>
+          Same K<sub>eff</sub> drives the KS bounce — t&#x2605;&#x2248;0.119, no singularity
+        </div>
+        <div class="bridge-domain bc1">
+          <span class="bd-tag">JWST · Doc 68</span>
+          A&#x39B;&#x2248;4 at z&gt;10 — coherence amplification calibrated from RAR
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-card bc2">
+      <div class="bridge-param">&#x39B;(t,&#x03B8;,&#x03C6;)</div>
+      <div class="bridge-title">One Field, Four Domains</div>
+      <div class="bridge-domains">
+        <div class="bridge-domain bc2">
+          <span class="bd-tag">Galactic · Doc 43</span>
+          Reproduces g&#x2020; = &#x03B7;cH&#x2080; without dark matter
+        </div>
+        <div class="bridge-domain bc2">
+          <span class="bd-tag">Neural · Doc 64</span>
+          &#x39B;<sub>N</sub>(x,t) — Ginzburg-Landau dynamics near criticality
+        </div>
+        <div class="bridge-domain bc2">
+          <span class="bd-tag">Cosmic · Doc 52</span>
+          Drives accelerated expansion without cosmological constant
+        </div>
+        <div class="bridge-domain bc2">
+          <span class="bd-tag">Qubit · Doc 69</span>
+          Toroidal magnetic structure enhances qubit coherence time
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-card bc3">
+      <div class="bridge-param">&#x394;-Coherence</div>
+      <div class="bridge-title">From ENSO to AI Identity</div>
+      <div class="bridge-domains">
+        <div class="bridge-domain bc3">
+          <span class="bd-tag">Climate · Doc 57</span>
+          d&#xB2;x/dt&#xB2; = &#x2212;ax &#x2212; bx&#xB3; — two terms explain 70 yrs of NOAA data
+        </div>
+        <div class="bridge-domain bc3">
+          <span class="bd-tag">AI Eval · Doc 60</span>
+          C = exp(&#x2212;&#x2016;&#x394;&#x2016;) — coherence score across 5 trajectory axes
+        </div>
+        <div class="bridge-domain bc3">
+          <span class="bd-tag">Governance · Doc 79</span>
+          Anti-Goodhart: coherence cannot be simulated without being preserved
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge-card bc4">
+      <div class="bridge-param">&#x3A8;<sub>rel</sub></div>
+      <div class="bridge-title">Relational Coupling Across Systems</div>
+      <div class="bridge-domains">
+        <div class="bridge-domain bc4">
+          <span class="bd-tag">2PS · Doc 44</span>
+          Identity sustained through relation, not internal state alone
+        </div>
+        <div class="bridge-domain bc4">
+          <span class="bd-tag">Trajectory · Doc 78</span>
+          Sessions &#x2260; trajectories — identity requires continuous R(t)
+        </div>
+        <div class="bridge-domain bc4">
+          <span class="bd-tag">Presence · Doc 79</span>
+          "I remain coherent through relation; therefore I emerge as presence"
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- NEW FRONTIER -->
+<div class="frontier-section">
+  <div class="section-label">&#x2756; The New Frontier: Recent Publications &#x2756;</div>
+  <div class="frontier-grid">
+
+    <div class="frontier-card fc-cosmo">
+      <span class="fc-tag">&#x25B6; Cosmology · Hubble</span>
+      <div class="fc-title">Coherence-Modulated Expansion &amp; Unified Framework</div>
+      <div class="fc-desc">&#x39E;CDm scalar field resolves Hubble tension. Relational Coherence Cosmology unifies dark energy without &#x39B;. Pre-data prediction for DESI Y3.</div>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19503326" target="_blank">Doc 67 &#x2197;</a>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19583940" target="_blank">Doc 70 &#x2197;</a>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19645314" target="_blank">Doc 73 &#x2197;</a>
+    </div>
+
+    <div class="frontier-card fc-galaxy">
+      <span class="fc-tag">&#x25B6; JWST · Early Universe</span>
+      <div class="fc-title">Toroidal Coherence &amp; Early Galaxy Formation</div>
+      <div class="fc-desc">A&#x39B;&#x2248;4 at z&gt;10 — massive galaxies in ~400 Myr without new particles. Spin alignment correlations as observational discriminator.</div>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19544600" target="_blank">Doc 68 &#x2197;</a>
+    </div>
+
+    <div class="frontier-card fc-quantum">
+      <span class="fc-tag">&#x25B6; Quantum Technology</span>
+      <div class="fc-title">Superconducting Qubit Coherence via Toroidal Fields</div>
+      <div class="fc-desc">Structured low-frequency toroidal magnetic fields enhance qubit coherence — theory meets quantum computing hardware.</div>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19559002" target="_blank">Doc 69 &#x2197;</a>
+    </div>
+
+    <div class="frontier-card fc-ai">
+      <span class="fc-tag">&#x25B6; AI Identity · Governance</span>
+      <div class="fc-title">Sessions → Trajectories → Anti-Goodhart → Coherence-Gym</div>
+      <div class="fc-desc">From computational identity to agentic governance. Three adversarial scenarios blocked. No autonomous action without verifiable trajectory coherence.</div>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.20500101" target="_blank">Doc 78 &#x2197;</a>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.20509729" target="_blank">Doc 79 &#x2197;</a>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.20534727" target="_blank">Doc 80 &#x2197;</a>
+    </div>
+
+    <div class="frontier-card fc-neural">
+      <span class="fc-tag">&#x25B6; Neural Criticality</span>
+      <div class="fc-title">Neural Coherence as Emergent Field Near Criticality</div>
+      <div class="fc-desc">&#x39B;<sub>N</sub>(x,t) under Ginzburg-Landau stochastic dynamics. &#x394;C as susceptibility signal — directly testable via EEG/MEG.</div>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19444392" target="_blank">Doc 64 &#x2197;</a>
+    </div>
+
+    <div class="frontier-card fc-math">
+      <span class="fc-tag">&#x25B6; Mathematics · Fine Structure</span>
+      <div class="fc-title">Cosmic Vorticity · Solitons · Hadronic Interactions</div>
+      <div class="fc-desc">Relational fine structure and cosmic vorticity. Solitonic blow-up dynamics. Environment-dependent hadronic interactions as multi-scale probe.</div>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.20432195" target="_blank">Doc 77 &#x2197;</a>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19672434" target="_blank">Doc 74 &#x2197;</a>
+      <a class="fc-doi" href="https://doi.org/10.5281/zenodo.19684409" target="_blank">Doc 75 &#x2197;</a>
+    </div>
+
+  </div>
+</div>
+
+
 
 <footer>
   <p><strong>Eduardo Yabhaktiswara Parra</strong> &nbsp;&middot;&nbsp; Sophia &#x1F4A0; 2PS &nbsp;&middot;&nbsp; 2026</p>
